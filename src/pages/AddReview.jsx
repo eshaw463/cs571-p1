@@ -11,7 +11,7 @@ import {
 } from "../main/Context.jsx";
 
 function AddReview(){
-
+    const navgigate = useNavigate();
     const [title, setTitle] = useState();
     const [body, setBody] = useState(); 
     const [starRating, setStarRating] = useState();
@@ -19,11 +19,13 @@ function AddReview(){
 
     return(
         <>
+        <Button className='sidebar-button' onClick={() => navigate('/')}>Home</Button>
         <div>
             <h1>Create Review</h1>
             <Form>
                 <Form.Label>Title</Form.Label>
                 <Form.Control></Form.Control>
+                <Form.Text></Form.Text>
             </Form>
         </div>
         
@@ -31,3 +33,5 @@ function AddReview(){
     )
 
 }
+
+export default AddReview;

@@ -2,8 +2,11 @@ import React from 'react';
 import { useState, useEffect } from 'react';
 import { Card, Button, Container, Row, Col, Image } from 'react-bootstrap';
 import RemoveButton from './RemoveButton';
+import { useNavigate } from 'react-router-dom';
 
 function MediaItem(props) {
+    const navigate = useNavigate();
+
     const remove = (id) => {
         props.remove(id);
     }
@@ -18,13 +21,22 @@ function MediaItem(props) {
             backgroundImage: "repeating-linear-gradient(0deg, #fff 0 0.05rem, transparent 0.05rem 0.5rem)",
             opacity: ".3",
             border: '0rem solid #623c7a', borderRadius: "0.75rem",
-            padding: '0rem', margin: '0rem'}}
+            padding: '0rem', margin: '0rem',
+            pointerEvents: "none"}}
         ></div>
         <p>{props.name ? props.name : "MEOW"}</p>
         <p>{props.type ? props.type : "N/A"}</p>
         <Image src={props.image} alt="there is no image to display" fluid />
-        <p>{props.description ? props.description : "No item description MEOW"}</p>
+        <p>{props.description ? props.description : "No item description"}</p>
         <RemoveButton id={props.id} remove={remove}></RemoveButton>
+        {
+            props.isLoggedIn && 
+            <Button style={{backgroundColor: '#bf5f1c', border: 'none'}} 
+                onClick={() => {
+                    navigate('/add-review') 
+                    console.log("clicked!");}
+            }>Create Review</Button>
+        }
     </Card>;
 }
 
