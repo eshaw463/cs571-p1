@@ -19,8 +19,11 @@ function App() {
     const [selectedUser] = useContext(SelectedUserContext);
     const [genre, setGenre] = useState("");
     const [type, setType] = useState("");
-    console.log("LAYOUT MEDIA:", media);
-    console.log("TYPE:", media.find(m => m.id === "celeste")?.type);
+    //testing 
+    console.log("LAYOUT GENRE:", genre);
+    console.log("GENRE", media.find(m => m.id === "celeste")?.genre);
+    console.log("GENRE", usermedia.find(m => m.user === selectedUser)
+                .list.find(m => m.id === "celeste")?.genre)
 
     /*
      * Filters
@@ -32,7 +35,7 @@ function App() {
 
     // Apply search to the selected collection
     const filteredMedia = displayedMedia.filter(m =>
-        console.log("Media", m) || 
+        console.log("Media", m) || //for testing
         (
             m.name?.toLowerCase().includes(filterText.toLowerCase().trim()) ||
             m.description?.toLowerCase().includes(filterText.toLowerCase().trim()) 
@@ -52,6 +55,12 @@ function App() {
         setGenre("");
         setType("");
     }
+
+    //handles a type change
+    function typeChangeHandler(newType){
+        setType(newType)
+        setGenre("")
+    }
     
     // For media removal from selected user
     const remove = (id) => {
@@ -70,7 +79,7 @@ function App() {
     // App Return
     return <>
       <div className="sidebar">
-        <Sidebar filterType = {setType} />
+        <Sidebar typeChange ={typeChangeHandler} filterType = {setType} tagFilter ={setGenre} type={type} genre={genre}/>
       </div>
 
         <div className="content">

@@ -83,6 +83,37 @@ body {
     box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.25);
 }
 
+.sidebar-tags-container{
+    min-height: 20px;
+    height: auto;
+
+    min-width: 55px;
+    width: auto;
+    padding: 5px 8px;
+
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.sidebar-tags{
+    display: inline-block;
+    border: #000000;
+    background-color: #623c7a;
+    border-radius: 8px;
+
+    color: #e5e7eb;
+    font-size: 12px;
+
+    text-align: left;
+    white-space: normal;
+
+    transition: background-color 0.4s, border-color 0.4s;
+}
+
 /* Move everything but the sidebar to the right */
 .content {
     margin-left: 15rem;
