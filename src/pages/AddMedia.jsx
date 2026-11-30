@@ -13,11 +13,9 @@ import Layout from "../main/Layout.jsx";
 
 function AddMediaPage (props) {
     const navigate = useNavigate();
-    
     const [media, setMedia] = useContext(MediaContext);
     const [usermedia, setUsermedia] = useContext(UserMediaContext);
     const [selectedUser] = useContext(SelectedUserContext);
-
     const [filterText, setFilterText] = useState("");
 
     const GenresByType = {
@@ -27,18 +25,20 @@ function AddMediaPage (props) {
     };
 
 
-    const [mediaType, setMediaType] = useState("game");
-    const [genre, setGenre] = useState(GenresByType.game[0]);
+    const [mediaType, setMediaType] = useState("");
+    const [genre, setGenre] = useState("");
     const titleText = useRef();
     const bodyText = useRef();
     const imgText = useRef();
+
+
 
     function uploadMedia() {
         let name = titleText.current.value.trim();
         let body = bodyText.current.value;
         let imgURL = imgText.current.value;
         let type = mediaType;
-
+        
         const newItem = {
             name: name,
             id: name + body + imgURL + type + genre, 
@@ -83,16 +83,41 @@ function AddMediaPage (props) {
         navigate("/");
     }
 
+        //testing 
+    console.log("LAYOUT GENRE:", genre);
+    console.log("GENRE", media.find(m => m.id === "celeste")?.genre);
+    console.log("GENRE", usermedia.find(m => m.user === selectedUser)
+                .list.find(m => m.id === "celeste")?.genre)
+    console.log("MEDIA BEFORE FILTER:", media);
+    console.log("MEDIA COUNT:", media.length);
+
        // Apply search to the selected collection
     const filteredMedia = media.filter(m =>
-        m.name?.toLowerCase().includes(filterText.toLowerCase().trim()) ||
-        m.description?.toLowerCase().includes(filterText.toLowerCase().trim()) ||
-        m.genre?.toLowerCase().includes(genre.toLowerCase().trim())
+        (
+            m.name?.toLowerCase().includes(filterText.toLowerCase().trim()) ||
+            m.description?.toLowerCase().includes(filterText.toLowerCase().trim()) 
+        ) && 
+        (
+         !mediaType || m.type?.toLowerCase().includes(mediaType.toLowerCase().trim())
+        ) && 
+        (
+        ! genre || m.genre?.toLowerCase().includes(genre.toLowerCase().trim()) 
+        )     
     );
+
+    console.log("FILTERED MEDIA:", filteredMedia);
+    console.log("FILTERED COUNT:", filteredMedia.length);
 
     function searchReset() {
         setFilterText("");
         setGenre("");
+        setMediaType("")
+    }
+
+    //handles a type change
+    function typeChangeHandler(newType){
+        setMediaType(newType)
+        setGenre("")
     }
 
 // add from the global collection to a user collection
@@ -140,7 +165,7 @@ function AddMediaPage (props) {
     return (
         <>
             <div className="sidebar">
-                <Sidebar/>
+                <Sidebar  typeChange ={typeChangeHandler} filterType = {setMediaType} tagFilter ={setGenre} type={mediaType} genre={genre}/>
             </div>
 
             <div className="content">
@@ -208,7 +233,7 @@ function AddMediaPage (props) {
                         value={genre}
                         onChange={e => setGenre(e.target.value)}
                     >
-                        {GenresByType[mediaType].map(option => (
+                        {(GenresByType[mediaType.toLowerCase()] || []).map(option => (
                             <option key={option} value={option}>
                                 {option}
                             </option>

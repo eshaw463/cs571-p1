@@ -23,12 +23,6 @@ function App() {
     const [type, setType] = useState("");
     const [isLoggedIn, setIsLoggedIn] = useState(true); //change to context later? 
 
-    //testing 
-    console.log("LAYOUT GENRE:", genre);
-    console.log("GENRE", media.find(m => m.id === "celeste")?.genre);
-    console.log("GENRE", usermedia.find(m => m.user === selectedUser)
-                .list.find(m => m.id === "celeste")?.genre)
-
     /*
      * Filters
      */
@@ -39,7 +33,6 @@ function App() {
 
     // Apply search to the selected collection
     const filteredMedia = displayedMedia.filter(m =>
-        console.log("Media", m) || //for testing
         (
             m.name?.toLowerCase().includes(filterText.toLowerCase().trim()) ||
             m.description?.toLowerCase().includes(filterText.toLowerCase().trim()) 
@@ -84,7 +77,7 @@ function App() {
     // App Return
     return <>
       <div className="sidebar">
-        <Sidebar typeChange ={typeChangeHandler} filterType = {setType} tagFilter ={setGenre} type={type} genre={genre}/>
+        <Sidebar isLoggedIn={isLoggedIn} typeChange ={typeChangeHandler} filterType = {setType} tagFilter ={setGenre} type={type} genre={genre}/>
       </div>
 
         <div className="content">

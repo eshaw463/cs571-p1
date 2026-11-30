@@ -39,10 +39,6 @@ function Sidebar(props) {
         console.log("Filtering genre: " + genre);
     }
 
-    console.log("SIDEBAR TYPE:", props.type);
-    console.log("GENRE KEYS:", Object.keys(GenresByType));
-    console.log("MATCHING GENRES:", GenresByType[props.type]);
-
     return (
         <div id="sidebar">
 
@@ -106,15 +102,30 @@ function Sidebar(props) {
             { 
                 props.type && <h4 style={{padding: 10}}>Genre Tags</h4>
             }
-             
-             {/*Display Tags */}
+             {
+                console.log("SIDEBAR TYPE:", props.type)
+             }
+             {
+                console.log("GENRE KEYS:", Object.keys(GenresByType))
+
+             }
+
+             {
+
+                console.log("MATCHING GENRES:", GenresByType[props.type?.toLowerCase()])
+             }
+             {/*Display Tags */}     
+                
              <div className='sidebar-tags-container'>
             {
-                (GenresByType[props.type] || []).map(tag => (
+                
+                (
+                    GenresByType[props.type.toLowerCase()] || []).map(tag => (
                     <Button className="sidebar-tags" key={tag} onClick={() => filterTags(tag)}>
                         {tag}
                         </Button>
-                ))
+                )                
+            )
             }
         </div>
         </div>
