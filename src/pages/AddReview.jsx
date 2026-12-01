@@ -1,32 +1,127 @@
-import { useContext, useEffect, useRef, useState } from 'react';
-import { Card, Button, Container, Row, Col, Form } from 'react-bootstrap';
 import { FaStar } from "react-icons/fa";
-import { useNavigate } from 'react-router-dom';
-import Sidebar from './Sidebar.jsx';
-import MediaItemAdd from './MediaItemAdd.jsx';
+import React from 'react';
+import { useContext, useEffect, useState } from 'react';
+import { Card, Button, Container, Row, Col, Form, Image } from 'react-bootstrap';
+import { useNavigate, useLocation } from 'react-router-dom';
+import ReviewSidebar from "./ReviewSidebar.jsx";
 import {
     MediaContext,
     UserMediaContext,
     SelectedUserContext
 } from "../main/Context.jsx";
+import Layout from "../main/Layout.jsx";
 
 function AddReview(){
-    const navgigate = useNavigate();
+    const location = useLocation();
+    const selectedMedia = location.state?.media;
+    console.log("Transported media:", selectedMedia)
+    const navigate = useNavigate();
+
+
     const [title, setTitle] = useState();
     const [body, setBody] = useState(); 
-    const [starRating, setStarRating] = useState();
-    const [selectedUser, setSelectedUser] = useState(); 
+
+    const [starRating, setStarRating] = useState(0);
+    const [hover, setHover] = useState(0);
+
+    const [media, setMedia] = useContext(MediaContext);
+    const [usermedia, setUsermedia] = useContext(UserMediaContext);
+    const [selectedUser] = useContext(SelectedUserContext);
+
+    const [filterText, setFilterText] = useState("");
+    const [mediaType, setMediaType] = useState("");
+    const [genre, setGenre] = useState("");
+
+
+
+    const GenresByType = {
+        "game": ["action", "adventure", "rpg", "fps", "mmo"],
+        "music": ["pop", "rock", "hip-hop", "indie", "metal", "r&b"],
+        "movie": ["action", "comedy", "drama", "horror", "sci-fi", "romance"],            
+    };
+
+
+    const filteredMedia = media.filter(m =>
+        (
+            m.name?.toLowerCase().includes(filterText.toLowerCase().trim()) ||
+            m.description?.toLowerCase().includes(filterText.toLowerCase().trim()) 
+        ) && 
+        (
+         !mediaType || m.type?.toLowerCase().includes(mediaType.toLowerCase().trim())
+        ) && 
+        (
+        ! genre || m.genre?.toLowerCase().includes(genre.toLowerCase().trim()) 
+        )     
+    );
+
+    function searchReset() {
+        setFilterText("");
+        setGenre("");
+        setMediaType("")
+    }
+
+    //handles a type change
+    function typeChangeHandler(newType){
+        setMediaType(newType)
+        setGenre("")
+    }
 
     return(
         <>
-        <Button className='sidebar-button' onClick={() => navigate('/')}>Home</Button>
-        <div>
+        <div className="sidebar">
+        {selectedMedia && (
+            <ReviewSidebar selectedMedia={selectedMedia}/>
+        )
+        } </div>
+        
+        <div className="content">
+
+
             <h1>Create Review</h1>
-            <Form>
-                <Form.Label>Title</Form.Label>
+            <Form style={{display: 'flex', flexDirection: 'column', gap: 10}}>
+                <Form.Label> Title</Form.Label>
                 <Form.Control></Form.Control>
-                <Form.Text></Form.Text>
+                <Form.Label>Your Thoughts on</Form.Label>
+                <Form.Control as="textarea"></Form.Control>
+                <div className="star-rating">
+                    {[1,2,3,4,5].map((star) => (
+                        <FaStar
+                            key={star}
+                            size={60}
+                            color={star <= (hover || starRating) ? "#bf5f1c" : "#e4e5e9"}
+                            onClick={()=> setStarRating(star)}
+                            onMouseEnter={() => setHover(star)}
+                            onMouseLeave={() => setHover(0)}
+                            style={{cursor: "pointer"}}
+                            />
+                    ))}
+                </div>
             </Form>
+
+            <Button
+                type="submit"
+                onClick={() => {
+                    navigate("/")                
+                }}
+                style={{
+                margin: 5,               
+                backgroundColor: "#bf5f1c",
+                borderWidth: 0
+                }}>
+                Submit
+            </Button>   
+            <Button
+                type="button"
+                onClick={() => {
+                    navigate("/")                
+                }}
+                style={{
+                margin: 5,               
+                backgroundColor: "#623c7a",
+                borderWidth: 0
+                }}>
+                Cancel
+            </Button>              
         </div>
         
         </>

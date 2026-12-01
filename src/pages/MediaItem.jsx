@@ -33,8 +33,17 @@ function MediaItem(props) {
             props.isLoggedIn && 
             <Button style={{backgroundColor: '#bf5f1c', border: 'none'}} 
                 onClick={() => {
-                    navigate('/add-review') 
-                    console.log("clicked!");}
+                    navigate('/add-review', {state: {media: {
+                        name: props.name,
+                        id: props.id,
+                        image: props.image,
+                        description: props.description,
+                        type: props.type,
+                        genre: props.genre
+                    }}}) 
+                        console.log("Clicked!");
+                        console.log("Selected media:", props);
+                }
             }>Create Review</Button>
         }
     </Card>;

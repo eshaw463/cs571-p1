@@ -25,6 +25,21 @@ body {
     border-right: 1px solid #623c7a;
 }
 
+
+#review-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+
+    width: 18rem;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    border-right: 1px solid #623c7a;
+}
+
 /* Large green add button on the left sidebar */
 #add-media-button {
     height: 200px;
@@ -116,6 +131,11 @@ body {
 
 /* Move everything but the sidebar to the right */
 .content {
+    margin-left: 18rem;
+    padding: 2rem;
+}
+
+.review-content {
     margin-left: 15rem;
     padding: 2rem;
 }
@@ -124,4 +144,9 @@ body {
     background-color: #2a151b;
     border-color: #bf5f1c;
     color: #bf5f1c;
+}
+
+.star-rating{
+    margin: 10px;
+    padding: 10;
 }

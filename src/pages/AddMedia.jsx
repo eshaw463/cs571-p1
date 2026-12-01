@@ -83,14 +83,6 @@ function AddMediaPage (props) {
         navigate("/");
     }
 
-        //testing 
-    console.log("LAYOUT GENRE:", genre);
-    console.log("GENRE", media.find(m => m.id === "celeste")?.genre);
-    console.log("GENRE", usermedia.find(m => m.user === selectedUser)
-                .list.find(m => m.id === "celeste")?.genre)
-    console.log("MEDIA BEFORE FILTER:", media);
-    console.log("MEDIA COUNT:", media.length);
-
        // Apply search to the selected collection
     const filteredMedia = media.filter(m =>
         (
@@ -104,9 +96,6 @@ function AddMediaPage (props) {
         ! genre || m.genre?.toLowerCase().includes(genre.toLowerCase().trim()) 
         )     
     );
-
-    console.log("FILTERED MEDIA:", filteredMedia);
-    console.log("FILTERED COUNT:", filteredMedia.length);
 
     function searchReset() {
         setFilterText("");
