@@ -11,6 +11,12 @@ import {
 } from "../main/Context.jsx";
 import Layout from "../main/Layout.jsx";
 
+//TODO
+// Add a way to save the data from each review to the specific user profiles (create review button would change to edit review after one is created)
+// Create an average rating that displays the average rating across all users
+// Give user a notification that review has been properly submitted 
+// Create a way to look at reviews submitted by other users (if time allows)
+
 function AddReview(){
     const location = useLocation();
     const selectedMedia = location.state?.media;
@@ -73,7 +79,7 @@ function AddReview(){
             <ReviewSidebar selectedMedia={selectedMedia}/>
         )
         } </div>
-        
+
         <div className="content">
 
 
