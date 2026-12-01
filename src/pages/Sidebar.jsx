@@ -71,6 +71,7 @@ function Sidebar(props) {
                 +
             </Button>
 
+            <hr style={{borderWidth: "1rem", borderColor: "#623c7a"}} />
             <h3>Filters</h3>
 
             <h4>Media Type</h4>

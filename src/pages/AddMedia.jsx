@@ -131,7 +131,7 @@ function AddMediaPage (props) {
 
     // Check whether the user already has this media
     if (user.list.some(item => item.id === id)) {
-        alert("Cannot Add Duplicate Media!");
+        alert("Cannot add duplicate media!");
         return;
     }
 
