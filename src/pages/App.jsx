@@ -12,6 +12,10 @@ import {
 
 // right now the filter & search is fucked up & is duplicating elements (after adding one) !!!!!!!! fix later
 function App() {
+
+    //TODO
+    //Expand types to include books, tv shows, and misc 
+    
     // State Variables
     const navigate = useNavigate();
     const [filterText, setFilterText] = useState("");
@@ -53,9 +57,12 @@ function App() {
         setType("");
     }
 
+
+
     //handles a type change
     function typeChangeHandler(newType){
         setType(newType)
+        handleFilterSelect(newType)
         setGenre("")
     }
 
@@ -77,7 +84,14 @@ function App() {
     // App Return
     return <>
       <div className="sidebar">
-        <Sidebar isLoggedIn={isLoggedIn} typeChange ={typeChangeHandler} filterType = {setType} tagFilter ={setGenre} type={type} genre={genre}/>
+        <Sidebar 
+        isLoggedIn={isLoggedIn} 
+        typeChange ={typeChangeHandler} 
+        filterType = {setType} 
+        tagFilter ={setGenre} 
+        type={type} 
+        genre={genre}
+        />
       </div>
 
         <div className="content">

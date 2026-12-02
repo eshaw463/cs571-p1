@@ -26,18 +26,17 @@ body {
 }
 
 
-#review-sidebar {
+.review-sidebar {
     position: fixed;
     left: 0;
     top: 0;
 
-    width: 18rem;
+    width: 20rem;
     height: 100vh;
 
     display: flex;
     flex-direction: column;
 
-    border-right: 1px solid #623c7a;
 }
 
 /* Large green add button on the left sidebar */
@@ -129,6 +128,35 @@ body {
     transition: background-color 0.4s, border-color 0.4s;
 }
 
+
+.type-genre-tags-container{
+    height: auto;
+    width: auto;
+    padding-bottom: 10px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.type-genre-tags{
+    display: inline-block;
+    border: #000000;
+    background-color: #623c7a;
+    border-radius: 15px;
+
+    color: #e5e7eb;
+    font-size: 15px;
+    padding: 2px;
+    cursor: default;
+
+    text-align: left;
+    white-space: normal;
+}
+
+
 /* Move everything but the sidebar to the right */
 .content {
     margin-left: 18rem;
@@ -136,7 +164,7 @@ body {
 }
 
 .review-content {
-    margin-left: 15rem;
+    margin-left: 14rem;
     padding: 2rem;
 }
 
@@ -150,3 +178,4 @@ body {
     margin: 10px;
     padding: 10;
 }
+

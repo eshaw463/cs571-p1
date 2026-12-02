@@ -25,7 +25,6 @@ function MediaItem(props) {
             pointerEvents: "none"}}
         ></div>
         <p>{props.name ? props.name : "N/A"}</p>
-        <p>{props.type ? props.type : "N/A"}</p>
         <Image src={props.image} alt="there is no image to display" fluid />
         <p>{props.description ? props.description : "No item description"}</p>
         <RemoveButton id={props.id} remove={remove}></RemoveButton>
