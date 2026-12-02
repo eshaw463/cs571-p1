@@ -24,20 +24,23 @@ function AddMediaPage (props) {
         "movie": ["action", "comedy", "drama", "horror", "sci-fi", "romance"],            
     };
 
-
+    //filtering
     const [mediaType, setMediaType] = useState("");
-    const [genre, setGenre] = useState("");
+    const [genre, setGenre] = useState(""); 
+
+    //form inputs
     const titleText = useRef();
     const bodyText = useRef();
     const imgText = useRef();
-
+    const [genreInput, setGenreInput] = useState("");
+    const [typeInput, setTypeInput] = useState("");
 
 
     function uploadMedia() {
         let name = titleText.current.value.trim();
         let body = bodyText.current.value;
         let imgURL = imgText.current.value;
-        let type = mediaType;
+        let type = typeInput;
         
         const newItem = {
             name: name,
@@ -45,7 +48,7 @@ function AddMediaPage (props) {
             image: imgURL,
             description: body,
             type: type,
-            genre: genre
+            genre: genreInput
         };
 
         const selectedUser = localStorage.getItem("SelectedUser");
@@ -193,17 +196,17 @@ function AddMediaPage (props) {
                         placeholder="URL to an image for your media"
                     />
 
-                    <Form.Label htmlFor="mediaType">
+                    <Form.Label htmlFor="typeInput">
                         Type
                     </Form.Label>
 
                     <Form.Select
-                        id="mediaType"
-                        value={mediaType}
+                        id="typeInput"
+                        value={typeInput}
                         onChange={e => {
                             const nextType = e.target.value;
-                            setMediaType(nextType);
-                            setGenre(GenresByType[nextType][0]);
+                            setTypeInput(nextType);
+                            setGenreInput(GenresByType[nextType][0]);
                         }}
                     >
                         {Object.keys(GenresByType).map(type => (
@@ -213,16 +216,16 @@ function AddMediaPage (props) {
                         ))}
                     </Form.Select>
 
-                    <Form.Label htmlFor="genre">
+                    <Form.Label htmlFor="genreInput">
                         Genre
                     </Form.Label>
 
                     <Form.Select
-                        id="genre"
-                        value={genre}
-                        onChange={e => setGenre(e.target.value)}
+                        id="genreInput"
+                        value={genreInput}
+                        onChange={e => setGenreInput(e.target.value)}
                     >
-                        {(GenresByType[mediaType.toLowerCase()] || []).map(option => (
+                        {(GenresByType[typeInput.toLowerCase()] || []).map(option => (
                             <option key={option} value={option}>
                                 {option}
                             </option>

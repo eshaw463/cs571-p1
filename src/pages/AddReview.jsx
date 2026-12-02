@@ -74,20 +74,20 @@ function AddReview(){
 
     return(
         <>
-        <div className="sidebar">
+        <div className="review-sidebar">
         {selectedMedia && (
             <ReviewSidebar selectedMedia={selectedMedia}/>
         )
         } </div>
 
-        <div className="content">
+        <div className="review-content">
 
 
             <h1>Create Review</h1>
             <Form style={{display: 'flex', flexDirection: 'column', gap: 10}}>
                 <Form.Label> Title</Form.Label>
                 <Form.Control></Form.Control>
-                <Form.Label>Your Thoughts on</Form.Label>
+                <Form.Label>Express your thoughts on {selectedMedia.name}!</Form.Label>
                 <Form.Control as="textarea"></Form.Control>
                 <div className="star-rating">
                     {[1,2,3,4,5].map((star) => (
