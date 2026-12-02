@@ -1,0 +1,2 @@
+5%
+simplify and optimize functions such as SetUserMedia
