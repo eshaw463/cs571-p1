@@ -13,10 +13,10 @@ import Layout from "../main/Layout.jsx";
 
 function AddMediaPage (props) {
     const navigate = useNavigate();
-    const [media, setMedia] = useContext(MediaContext);
-    const [usermedia, setUsermedia] = useContext(UserMediaContext);
-    const [selectedUser] = useContext(SelectedUserContext);
-    const [filterText, setFilterText] = useState("");
+    const [media, setMedia] = useContext(MediaContext); // global media
+    const [usermedia, setUsermedia] = useContext(UserMediaContext); // media list for current user
+    const [selectedUser] = useContext(SelectedUserContext); // current user
+    const [filterText, setFilterText] = useState(""); // text to filter by
 
     const GenresByType = {
         "game": ["action", "adventure", "rpg", "fps", "mmo"],
@@ -36,7 +36,7 @@ function AddMediaPage (props) {
     const [typeInput, setTypeInput] = useState("");
 
 
-    function uploadMedia() {
+    function uploadMedia() { // adding new media from text entry
         let name = titleText.current.value.trim();
         let body = bodyText.current.value;
         let imgURL = imgText.current.value;
@@ -74,7 +74,7 @@ function AddMediaPage (props) {
         // Add to currently selected user's collection
         setUsermedia(prev =>
             prev.map(user =>
-                user.user === selectedUser
+                user.user === selectedUser //if user is selected user. append new item to that user's list
                     ? {
                         ...user,
                         list: [...user.list, newItem]
