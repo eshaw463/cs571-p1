@@ -28,6 +28,9 @@ function AddReview(){
     const [body, setBody] = useState(); 
 
     const [starRating, setStarRating] = useState(0);
+    const [titleRating, setTitleRating] = useState();
+    const [contentRating, setContentRating] = useState();
+
     const [hover, setHover] = useState(0);
 
     const [media, setMedia] = useContext(MediaContext);
@@ -74,21 +77,21 @@ function AddReview(){
 
     return(
         <>
-        <div className="sidebar">
+        <div className="review-sidebar">
         {selectedMedia && (
             <ReviewSidebar selectedMedia={selectedMedia}/>
         )
         } </div>
 
-        <div className="content">
+        <div className="review-content">
 
 
             <h1>Create Review</h1>
             <Form style={{display: 'flex', flexDirection: 'column', gap: 10}}>
                 <Form.Label> Title</Form.Label>
-                <Form.Control></Form.Control>
-                <Form.Label>Your Thoughts on</Form.Label>
-                <Form.Control as="textarea"></Form.Control>
+                <Form.Control onChange={(e) => setTitleRating(e.target.value)}></Form.Control>
+                <Form.Label>Express your thoughts on {selectedMedia.name}!</Form.Label>
+                <Form.Control as="textarea" onChange={(e) => setContentRating(e.target.value)}></Form.Control>
                 <div className="star-rating">
                     {[1,2,3,4,5].map((star) => (
                         <FaStar
@@ -105,9 +108,49 @@ function AddReview(){
             </Form>
 
             <Button
-                type="submit"
+                type="submit" // need to send the star rating & review text to usermedia here
                 onClick={() => {
-                    navigate("/")                
+
+                   const updatedUserMedia = usermedia.map((userObj) => {
+            if (userObj.user !== selectedUser) {
+                return userObj;
+            }
+
+            const itemExists = userObj.list.some((item) => item.id === selectedMedia.id);
+
+            const updatedList = itemExists
+                ? userObj.list.map((item) =>
+                      item.id === selectedMedia.id
+                          ? {
+                                ...item,
+                                star: starRating,
+                                reviewTitle: titleRating,
+                                reviewContent: contentRating,
+                            }
+                          : item
+                  )
+                : [
+                      ...userObj.list,
+                      {
+                          ...selectedMedia,
+                          star: starRating,
+                          reviewTitle: titleRating,
+                          reviewContent: contentRating,
+                      },
+                  ];
+
+            return {
+                ...userObj,
+                list: updatedList,
+            };
+        });
+
+        setUsermedia(updatedUserMedia);
+
+        setTimeout(() => {
+            navigate("/");
+        }, 400);
+          
                 }}
                 style={{
                 margin: 5,               

@@ -7,6 +7,7 @@ import Layout from './main/Layout.jsx';
 import App from './pages/App.jsx';
 import AddMedia from './pages/AddMedia.jsx';
 import AddReview from './pages/AddReview.jsx';
+import SeeReview from './pages/SeeReview.jsx';
 
 import NotFound from './pages/NotFound.jsx';
 
@@ -18,6 +19,7 @@ createRoot(document.getElementById('root')).render(
                     <Route index element={<App />} />
                     <Route path="add-media" element={<AddMedia />} />
                     <Route path="add-review" element={<AddReview />} />
+                    <Route path="see-review" element={<SeeReview />} />
 
                     {/* Any other path shows the 404 page. */}
                     <Route path="*" element={<NotFound />} />

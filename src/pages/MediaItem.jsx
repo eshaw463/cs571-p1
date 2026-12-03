@@ -25,12 +25,12 @@ function MediaItem(props) {
             pointerEvents: "none"}}
         ></div>
         <p>{props.name ? props.name : "N/A"}</p>
-        <p>{props.type ? props.type : "N/A"}</p>
         <Image src={props.image} alt="there is no image to display" fluid />
         <p>{props.description ? props.description : "No item description"}</p>
         <RemoveButton id={props.id} remove={remove}></RemoveButton>
+        <p>{props.star ? props.star + "★": "not yet reviewed"}</p>
         {
-            props.isLoggedIn && 
+            !props.star ? props.isLoggedIn && 
             <Button style={{backgroundColor: '#bf5f1c', border: 'none'}} 
                 onClick={() => {
                     navigate('/add-review', {state: {media: {
@@ -44,7 +44,24 @@ function MediaItem(props) {
                         console.log("Clicked!");
                         console.log("Selected media:", props);
                 }
-            }>Create Review</Button>
+            }>Create Review</Button> :
+            <Button style={{backgroundColor: '#bf5f1c', border: 'none'}} 
+                onClick={() => {
+                    navigate('/see-review', {state: {media: {
+                        name: props.name,
+                        id: props.id,
+                        image: props.image,
+                        description: props.description,
+                        type: props.type,
+                        genre: props.genre,
+                        star: props.star,
+                        reviewTitle: props.reviewTitle,
+                        reviewContent: props.reviewContent
+                    }}}) 
+                        // console.log("Clicked!");
+                        console.log("Selected media:", props);
+                }
+            }>See Review</Button>
         }
     </Card>;
 }
