@@ -13,7 +13,7 @@ import NotFound from './pages/NotFound.jsx';
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>
-        <BrowserRouter>
+        <BrowserRouter basename="/cs/courses/cs571/f26/projects/p79">
             <Routes>
                 <Route path="/" element={<Layout />}>
                     <Route index element={<App />} />
